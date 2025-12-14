@@ -1,6 +1,4 @@
-type Props = { startDate?: string };
-
-export default function BookingForm({ startDate }: Props) {
+export default function BookingForm() {
   return (
     <div className="rounded-2xl border bg-white p-6 shadow-sm dark:border-white/10 dark:bg-black">
       <div className="text-lg font-semibold">Guest and payment details</div>
@@ -163,30 +161,7 @@ export default function BookingForm({ startDate }: Props) {
         <button type="submit" className="w-full rounded-md bg-foreground px-4 py-2 text-background">Continue</button>
       </form>
 
-      <div className="mt-8 space-y-4">
-        <div className="rounded-2xl border bg-white p-4 shadow-sm dark:border-white/10 dark:bg-black">
-          <div className="text-sm font-semibold">Cancellation Policy</div>
-          <p className="mt-2 text-sm text-foreground/70">
-            {(() => {
-              if (!startDate) return "Cancel for a full refund before the cutoff date. Partial refund applies after that date.";
-              const start = new Date(startDate);
-              if (Number.isNaN(start.getTime())) return "Cancel for a full refund before the cutoff date. Partial refund applies after that date.";
-              const cutoff = new Date(start);
-              cutoff.setDate(cutoff.getDate() - 7);
-              const cutoffStr = cutoff.toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
-              return `Cancel for a full refund before ${cutoffStr}. Partial refund applies after that date.`;
-            })()}
-          </p>
-        </div>
-
-        <div className="rounded-2xl border bg-white p-4 shadow-sm dark:border-white/10 dark:bg-black">
-          <div className="text-sm font-semibold">Ground Rules</div>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground">
-            <li>Follow the house rules</li>
-            <li>Treat your Host’s home like your own</li>
-          </ul>
-        </div>
-      </div>
+      
     </div>
   );
 }
